@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareAura App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="phone">
+    <header>
+      <div>
+        <h1>CareAura</h1>
+        <p class="sub">AI-Powered Elderly Wellness</p>
+      </div>
+      <div class="time" id="timeNow"></div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="card fade-in">
+          <h2 id="welcomeUser"></h2>
+          <p class="muted">Your personal AI-powered care assistant</p>
+
+          <div class="home-grid">
+            <div class="big-btn accent" onclick="showPage('reminders')"><i class="fa-solid fa-clock"></i><span>Reminders</span></div>
+            <div class="big-btn accent" onclick="showPage('health')"><i class="fa-solid fa-heart-pulse"></i><span>Health</span></div>
+            <div class="big-btn accent" onclick="showPage('caregivers')"><i class="fa-solid fa-user-group"></i><span>Caregiver</span></div>
+            <div class="big-btn danger" onclick="showPage('sos')"><i class="fa-solid fa-bell"></i><span>SOS</span></div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Upcoming Reminders</h3>
+          <div id="upcomingList"></div>
+          <p id="noReminders" class="muted">No reminders yet. Add one!</p>
+        </div>
+      </section>
+
+      <!-- REMINDERS -->
+      <section id="page-reminders" class="page">
+        <div class="card slide-up">
+          <h2><i class="fa-solid fa-clock"></i> Reminders</h2>
+          <form id="reminderForm" onsubmit="addReminder(event)">
+            <input id="remText" type="text" placeholder="Medicine name" required />
+            <input id="remTime" type="time" required />
+            <button type="submit" class="btn">Add Reminder</button>
+          </form>
+          <div id="remList"></div>
+        </div>
+      </section>
+
+      <!-- SOS -->
+      <section id="page-sos" class="page">
+        <div class="card center slide-up">
+          <h2><i class="fa-solid fa-triangle-exclamation"></i> Emergency / SOS</h2>
+          <p class="muted">Tap to alert caregivers instantly</p>
+          <button id="sosBtn" class="sos-btn pulse" onclick="triggerSOS()">HELP</button>
+          <p id="sosLog" class="muted"></p>
+        </div>
+      </section>
+
+      <!-- HEALTH -->
+      <section id="page-health" class="page">
+        <div class="card fade-in">
+          <h2><i class="fa-solid fa-heart-pulse"></i> Health Monitor</h2>
+          <div class="health-grid">
+            <div><strong>Heart Rate:</strong> 72 bpm</div>
+            <div><strong>Steps:</strong> 4,312</div>
+            <div><strong>Sleep:</strong> 7.5 hrs</div>
+            <div><strong>Fall Detection:</strong> OK</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAREGIVER -->
+      <section id="page-caregivers" class="page">
+        <div class="card fade-in">
+          <h2><i class="fa-solid fa-user-group"></i> Caregiver Dashboard</h2>
+          <input id="quickMsg" placeholder="Send a message..." />
+          <button onclick="sendQuickMsg()" class="btn">Send</button>
+          <div id="cgAlerts"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button onclick="showPage('home')" class="active"><i class="fa-solid fa-house"></i></button>
+      <button onclick="showPage('reminders')"><i class="fa-solid fa-clock"></i></button>
+      <button onclick="showPage('sos')"><i class="fa-solid fa-bell"></i></button>
+      <button onclick="showPage('health')"><i class="fa-solid fa-heart"></i></button>
+      <button onclick="showPage('caregivers')"><i class="fa-solid fa-user-group"></i></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+  <script>
+    const user = localStorage.getItem("care_user");
+    if (!user) window.location.href = "index.html";
+    else document.getElementById("welcomeUser").textContent = `Welcome, ${user} 👋`;
+  </script>
+</body>
+</html>

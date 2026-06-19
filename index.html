@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareAura Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="login-header">
+      <h1>CareAura</h1>
+      <p class="sub">Your Smart Elderly Companion</p>
+    </header>
+
+    <main class="center fade-in">
+      <div class="card login-card">
+        <h2><i class="fa-solid fa-user"></i> Login</h2>
+        <p class="muted">Enter your name and mobile number</p>
+
+        <form id="loginForm" onsubmit="sendOTP(event)">
+          <input id="name" type="text" placeholder="Full Name" required />
+          <input id="mobile" type="tel" placeholder="Mobile Number" maxlength="10" required />
+          <button type="submit" class="btn">Send OTP</button>
+        </form>
+
+        <div id="otpSection" style="display:none; margin-top:15px;">
+          <p class="muted">Enter the OTP sent to your number</p>
+          <input id="otp" type="text" placeholder="Enter OTP" maxlength="4" />
+          <button onclick="verifyOTP()" class="btn">Verify OTP</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="small muted" style="text-align:center; padding:10px;">© 2025 CareAura</footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="login.js"></script>
+</body>
+</html>
